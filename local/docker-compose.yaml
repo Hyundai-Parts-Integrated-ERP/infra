@@ -56,7 +56,7 @@ services:
   # ───────────── 도메인 서비스 ─────────────
   server-user-auth:
     <<: *db-app
-    build: ../../server-user-auth
+    build: ../../server-user
     # ports: ["8081:8081"]   # 직접 호출해서 디버깅할 때만 열기
     environment:
       SPRING_PROFILES_ACTIVE: docker
