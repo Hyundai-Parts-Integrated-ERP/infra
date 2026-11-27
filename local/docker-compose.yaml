@@ -51,6 +51,7 @@ services:
       - server-inventory
       - server-procurement
       - server-sales
+      - server-notification
 
   # ───────────── 도메인 서비스 ─────────────
   server-user-auth:
@@ -113,7 +114,6 @@ services:
   # 선택 서비스: 구현할 때만 --profile notification 으로 띄움
   server-notification:
     <<: *db-app
-    profiles: ["notification"]
     build: ../../server-notification
     # ports: ["8086:8086"]
     environment:
