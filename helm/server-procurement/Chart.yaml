@@ -1,0 +1,5 @@
+apiVersion: v2
+name: server-procurement
+description: Allright 발주 서비스
+type: application
+version: 0.1.0
