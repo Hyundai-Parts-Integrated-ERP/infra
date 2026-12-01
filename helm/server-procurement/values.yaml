@@ -3,7 +3,7 @@ image:
   tag: ""
 
 service:
-  port: 8082
+  port: 8084
 
 database:
   url: jdbc:postgresql://postgres:5432/procurement_db
