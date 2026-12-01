@@ -1,0 +1,5 @@
+apiVersion: v2
+name: server-item
+description: Allright 재고 서비스
+type: application
+version: 0.1.0
