@@ -1,0 +1,15 @@
+image:
+  repository: 504034151385.dkr.ecr.ap-northeast-2.amazonaws.com/server-inventory
+  tag: ""
+
+service:
+  port: 8083
+
+database:
+  url: jdbc:postgresql://postgres:5432/inventory_db
+  username: inventory_user
+
+# 같은 네임스페이스의 Secret에서 DB_PASSWORD를 읽는다.
+existingSecret: server-inventory-secrets
+
+itemServiceUrl: "http://server-item:8082"
