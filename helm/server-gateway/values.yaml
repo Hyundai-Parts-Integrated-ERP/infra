@@ -175,3 +175,8 @@ env:
     value: "http://server-sales:8085"
   - name: NOTIFICATION_SERVICE_URL
     value: "http://server-notification:8086"
+  - name: JWT_SECRET
+    valueFrom:
+      secretKeyRef:
+        name: server-user-secrets
+        key: JWT_SECRET
