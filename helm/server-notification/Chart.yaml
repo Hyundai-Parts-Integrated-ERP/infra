@@ -1,0 +1,5 @@
+apiVersion: v2
+name: server-notification
+description: Allright 알림 서비스
+type: application
+version: 0.1.0
