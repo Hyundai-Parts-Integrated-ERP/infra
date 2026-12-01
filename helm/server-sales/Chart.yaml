@@ -1,0 +1,5 @@
+apiVersion: v2
+name: server-sales
+description: Allright 판매 서비스
+type: application
+version: 0.1.0
