@@ -1,0 +1,5 @@
+apiVersion: v2
+name: server-user
+description: Allright 사용자 및 인증 서비스
+type: application
+version: 0.1.0

@@ -1,0 +1,17 @@
+image:
+  repository: 504034151385.dkr.ecr.ap-northeast-2.amazonaws.com/server-user
+  tag: ""
+
+service:
+  port: 8081
+
+database:
+  url: jdbc:postgresql://postgres:5432/auth_db
+  username: auth_user
+
+redis:
+  host: redis
+  port: 6379
+
+# 같은 네임스페이스의 Secret에서 DB_PASSWORD와 JWT_SECRET을 읽는다.
+existingSecret: server-user-secrets
