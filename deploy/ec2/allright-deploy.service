@@ -1,0 +1,13 @@
+[Unit]
+Description=Deploy Allright from infra/main
+Wants=network-online.target
+Requires=docker.service
+After=network-online.target docker.service
+
+[Service]
+Type=oneshot
+User=allright-deploy
+Environment=GIT_TERMINAL_PROMPT=0
+StateDirectory=allright-deploy
+TimeoutStartSec=10min
+ExecStart=/bin/bash /usr/local/sbin/allright-deploy
