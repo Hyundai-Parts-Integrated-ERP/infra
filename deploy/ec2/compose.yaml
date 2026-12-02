@@ -1,5 +1,11 @@
 name: allright-ec2
 
+x-app-healthcheck: &app-healthcheck
+  interval: 10s
+  timeout: 5s
+  retries: 3
+  start_period: 60s
+
 # 앱 서비스 공통 설정
 x-app: &app
   restart: unless-stopped
@@ -7,6 +13,10 @@ x-app: &app
 # DB를 쓰는 서비스 공통 설정
 x-db-app: &db-app
   <<: *app
+  # 도메인 서비스는 Helm과 동일하게 각 앱의 TCP 포트를 확인한다.
+  healthcheck:
+    <<: *app-healthcheck
+    test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/$${SERVER_PORT}"]
   depends_on: &db-dependencies
     postgres:
       condition: service_healthy
@@ -55,6 +65,9 @@ services:
       PROCUREMENT_SERVICE_URL: http://server-procurement:8084
       SALES_SERVICE_URL: http://server-sales:8085
       NOTIFICATION_SERVICE_URL: http://server-notification:8086
+    healthcheck:
+      <<: *app-healthcheck
+      test: ["CMD", "curl", "-fsS", "--max-time", "3", "http://127.0.0.1:8080/actuator/health"]
     depends_on:
       - server-user
       - server-item
