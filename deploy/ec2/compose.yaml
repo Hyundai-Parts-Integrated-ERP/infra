@@ -1,0 +1,157 @@
+name: allright-ec2
+
+# 앱 서비스 공통 설정
+x-app: &app
+  restart: unless-stopped
+
+# DB를 쓰는 서비스 공통 설정
+x-db-app: &db-app
+  <<: *app
+  depends_on: &db-dependencies
+    postgres:
+      condition: service_healthy
+
+services:
+  # ───────────── DB ─────────────
+  postgres:
+    image: postgres:17-alpine
+    env_file: .env
+    environment:
+      POSTGRES_DB: postgres
+      TZ: Asia/Seoul
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ../../local/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    <<: *app
+    image: redis:7-alpine
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # ───────────── Gateway (유일한 외부 진입점) ─────────────
+  server-gateway:
+    <<: *app
+    image: "${ECR_REGISTRY}/server-gateway:${GATEWAY_IMAGE_TAG}"
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      JWT_SECRET: ${JWT_SECRET}
+      GATEWAY_DOCS_PUBLIC: "false"
+      USER_AUTH_SERVICE_URL: http://server-user:8081
+      ITEM_SERVICE_URL: http://server-item:8082
+      INVENTORY_SERVICE_URL: http://server-inventory:8083
+      PROCUREMENT_SERVICE_URL: http://server-procurement:8084
+      SALES_SERVICE_URL: http://server-sales:8085
+      NOTIFICATION_SERVICE_URL: http://server-notification:8086
+    depends_on:
+      - server-user
+      - server-item
+      - server-inventory
+      - server-procurement
+      - server-sales
+      - server-notification
+
+  # ───────────── 도메인 서비스 ─────────────
+  server-user:
+    <<: *db-app
+    image: "${ECR_REGISTRY}/server-user:${USER_IMAGE_TAG}"
+    depends_on:
+      <<: *db-dependencies
+      redis:
+        condition: service_healthy
+    # ports: ["8081:8081"]   # 직접 호출해서 디버깅할 때만 열기
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SERVER_PORT: "8081"
+      DB_URL: jdbc:postgresql://postgres:5432/auth_db
+      DB_USERNAME: auth_user
+      DB_PASSWORD: ${AUTH_DB_PASSWORD}
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      JWT_SECRET: ${JWT_SECRET}            # 토큰 발급용 (Gateway와 같은 값)
+
+  server-item:
+    <<: *db-app
+    image: "${ECR_REGISTRY}/server-item:${ITEM_IMAGE_TAG}"
+    # ports: ["8082:8082"]
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SERVER_PORT: "8082"
+      DB_URL: jdbc:postgresql://postgres:5432/item_db
+      DB_USERNAME: item_user
+      DB_PASSWORD: ${ITEM_DB_PASSWORD}
+
+  server-inventory:
+    <<: *db-app
+    image: "${ECR_REGISTRY}/server-inventory:${INVENTORY_IMAGE_TAG}"
+    # ports: ["8083:8083"]
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SERVER_PORT: "8083"
+      DB_URL: jdbc:postgresql://postgres:5432/inventory_db
+      DB_USERNAME: inventory_user
+      DB_PASSWORD: ${INVENTORY_DB_PASSWORD}
+      ITEM_SERVICE_URL: http://server-item:8082
+
+  server-procurement:
+    <<: *db-app
+    image: "${ECR_REGISTRY}/server-procurement:${PROCUREMENT_IMAGE_TAG}"
+    # ports: ["8084:8084"]
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SERVER_PORT: "8084"
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/procurement_db
+      SPRING_DATASOURCE_USERNAME: procurement_user
+      SPRING_DATASOURCE_PASSWORD: ${PROCUREMENT_DB_PASSWORD}
+      ITEM_SERVICE_URL: http://server-item:8082
+      INVENTORY_SERVICE_URL: http://server-inventory:8083
+
+  server-sales:
+    <<: *db-app
+    image: "${ECR_REGISTRY}/server-sales:${SALES_IMAGE_TAG}"
+    # ports: ["8085:8085"]
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SERVER_PORT: "8085"
+      DB_URL: jdbc:postgresql://postgres:5432/sales_db
+      DB_USERNAME: sales_user
+      DB_PASSWORD: ${SALES_DB_PASSWORD}
+      ITEM_SERVICE_URL: http://server-item:8082
+      INVENTORY_SERVICE_URL: http://server-inventory:8083
+      NOTIFICATION_SERVICE_URL: http://server-notification:8086
+
+  server-notification:
+    <<: *db-app
+    image: "${ECR_REGISTRY}/server-notification:${NOTIFICATION_IMAGE_TAG}"
+    # ports: ["8086:8086"]
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SERVER_PORT: "8086"
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/notification_db
+      SPRING_DATASOURCE_USERNAME: notification_user
+      SPRING_DATASOURCE_PASSWORD: ${NOTIFICATION_DB_PASSWORD}
+
+  # ───────────── 웹 프론트 (레포 이름 정해지면 주석 해제) ─────────────
+  # web:
+  #   <<: *app
+  #   build: ../../<프론트 레포 이름>
+  #   ports:
+  #     - "3000:80"
+  #   depends_on:
+  #     - server-gateway
+
+volumes:
+  postgres-data:
+  redis-data:
