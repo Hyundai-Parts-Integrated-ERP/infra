@@ -58,7 +58,7 @@ services:
     environment:
       SPRING_PROFILES_ACTIVE: docker
       JWT_SECRET: ${JWT_SECRET}
-      GATEWAY_DOCS_PUBLIC: "false"
+      GATEWAY_DOCS_PUBLIC: "true"
       USER_AUTH_SERVICE_URL: http://server-user:8081
       ITEM_SERVICE_URL: http://server-item:8082
       INVENTORY_SERVICE_URL: http://server-inventory:8083
