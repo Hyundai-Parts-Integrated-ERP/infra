@@ -1,3 +1,5 @@
 local/.env
 deploy/ec2/.env
+/argocd/dev/secrets/
 /.idea/
+
