@@ -1,0 +1,33 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: allright-dev
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions:
+    - missingkey=error
+  generators:
+    - git:
+        repoURL: https://github.com/Hyundai-Parts-Integrated-ERP/infra.git
+        revision: main
+        directories:
+          - path: helm/server-*
+  template:
+    metadata:
+      name: '{{.path.basename}}'
+    spec:
+      project: allright-dev
+      source:
+        repoURL: https://github.com/Hyundai-Parts-Integrated-ERP/infra.git
+        targetRevision: main
+        path: '{{.path.path}}'
+        helm:
+          valueFiles:
+            - values-dev.yaml
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: allright-dev
+      syncPolicy:
+        automated:
+          enabled: true
