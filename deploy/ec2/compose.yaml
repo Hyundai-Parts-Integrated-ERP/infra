@@ -94,6 +94,7 @@ services:
       REDIS_HOST: redis
       REDIS_PORT: "6379"
       JWT_SECRET: ${JWT_SECRET}            # 토큰 발급용 (Gateway와 같은 값)
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN}
 
   server-item:
     <<: *db-app
@@ -155,6 +156,8 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/notification_db
       SPRING_DATASOURCE_USERNAME: notification_user
       SPRING_DATASOURCE_PASSWORD: ${NOTIFICATION_DB_PASSWORD}
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN}
+      USER_AUTH_SERVICE_URL: http://server-user:8081
 
   # ───────────── 웹 프론트 (레포 이름 정해지면 주석 해제) ─────────────
   # web:
