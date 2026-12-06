@@ -35,3 +35,10 @@ spec:
                 secretKeyRef:
                   name: {{ .Values.existingSecret | quote }}
                   key: DB_PASSWORD
+            - name: USER_AUTH_SERVICE_URL
+              value: {{ .Values.userServiceUrl | quote }}
+            - name: INTERNAL_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.existingSecret | quote }}
+                  key: INTERNAL_TOKEN

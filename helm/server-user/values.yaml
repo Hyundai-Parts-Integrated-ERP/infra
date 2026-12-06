@@ -13,5 +13,5 @@ redis:
   host: redis
   port: 6379
 
-# 같은 네임스페이스의 Secret에서 DB_PASSWORD와 JWT_SECRET을 읽는다.
+# 같은 네임스페이스의 Secret에서 DB_PASSWORD, JWT_SECRET, INTERNAL_TOKEN을 읽는다.
 existingSecret: server-user-secrets
