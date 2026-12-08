@@ -106,6 +106,7 @@ services:
       DB_URL: jdbc:postgresql://postgres:5432/item_db
       DB_USERNAME: item_user
       DB_PASSWORD: ${ITEM_DB_PASSWORD}
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN}
 
   server-inventory:
     <<: *db-app
