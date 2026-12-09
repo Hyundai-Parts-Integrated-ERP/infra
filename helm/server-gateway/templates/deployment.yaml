@@ -41,6 +41,10 @@ spec:
           image: "{{ .Values.image.repository }}:{{ required "image.tag is required" .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           env:
+            {{- with .Values.corsAllowedOrigins }}
+            - name: GATEWAY_CORS_ALLOWED_ORIGINS
+              value: {{ join "," . | quote }}
+            {{- end }}
             {{- toYaml .Values.env | nindent 12 }}
           ports:
             - name: http

@@ -178,6 +178,9 @@ tolerations: []
 
 affinity: {}
 
+# 브라우저에서 Gateway를 직접 호출하는 프론트엔드 origin 목록.
+corsAllowedOrigins: []
+
 env:
   - name: SPRING_PROFILES_ACTIVE
     value: "docker"

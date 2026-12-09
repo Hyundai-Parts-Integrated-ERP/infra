@@ -59,6 +59,7 @@ services:
       SPRING_PROFILES_ACTIVE: docker
       JWT_SECRET: ${JWT_SECRET}
       GATEWAY_DOCS_PUBLIC: "true"
+      GATEWAY_CORS_ALLOWED_ORIGINS: "${GATEWAY_CORS_ALLOWED_ORIGINS:-}"
       USER_AUTH_SERVICE_URL: http://server-user:8081
       ITEM_SERVICE_URL: http://server-item:8082
       INVENTORY_SERVICE_URL: http://server-inventory:8083
