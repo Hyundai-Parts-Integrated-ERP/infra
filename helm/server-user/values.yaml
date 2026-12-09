@@ -1,3 +1,10 @@
+replicaCount: 1
+
+resources:
+  requests:
+    cpu: 200m
+    memory: 512Mi
+
 image:
   repository: 504034151385.dkr.ecr.ap-northeast-2.amazonaws.com/server-user
   tag: ""
