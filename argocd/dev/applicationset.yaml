@@ -15,7 +15,7 @@ spec:
           - path: helm/server-*
   template:
     metadata:
-      name: '{{.path.basename}}'
+      name: '{{.path.basename}}-dev'
     spec:
       project: allright-dev
       source:
@@ -23,6 +23,7 @@ spec:
         targetRevision: main
         path: '{{.path.path}}'
         helm:
+          releaseName: '{{.path.basename}}'
           valueFiles:
             - values-dev.yaml
       destination:
@@ -31,3 +32,7 @@ spec:
       syncPolicy:
         automated:
           enabled: true
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
