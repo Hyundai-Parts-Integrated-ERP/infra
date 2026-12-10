@@ -1,5 +1,2 @@
 image:
-  tag: "527afb3-215"
-
-corsAllowedOrigins:
-  - "https://erp-hq.vercel.app/"
+  tag: "a4e3a6d-216"
