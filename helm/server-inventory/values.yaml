@@ -4,6 +4,12 @@ resources:
   requests:
     cpu: 200m
     memory: 512Mi
+  limits:
+    memory: 768Mi
+
+extraEnv:
+  - name: JAVA_TOOL_OPTIONS
+    value: "-XX:MaxRAMPercentage=60"
 
 image:
   repository: 504034151385.dkr.ecr.ap-northeast-2.amazonaws.com/server-inventory
