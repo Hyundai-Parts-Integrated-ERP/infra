@@ -103,6 +103,7 @@ services:
     # ports: ["8083:8083"]
     environment:
       SPRING_PROFILES_ACTIVE: docker
+      SPRINGDOC_PATHSTOEXCLUDE: ""
       SERVER_PORT: "8083"
       DB_URL: jdbc:postgresql://postgres:5432/inventory_db
       DB_USERNAME: inventory_user
@@ -128,6 +129,7 @@ services:
     # ports: ["8085:8085"]
     environment:
       SPRING_PROFILES_ACTIVE: docker
+      SPRINGDOC_PATHSTOEXCLUDE: ""
       SERVER_PORT: "8085"
       DB_URL: jdbc:postgresql://postgres:5432/sales_db
       DB_USERNAME: sales_user
