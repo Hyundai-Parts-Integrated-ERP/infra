@@ -1,0 +1,29 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: redis-dev
+  namespace: argocd
+
+spec:
+  project: allright-dev
+
+  source:
+    repoURL: https://github.com/Hyundai-Parts-Integrated-ERP/infra.git
+    targetRevision: main
+    path: helm/redis
+    helm:
+      releaseName: redis
+      valueFiles:
+        - values-dev.yaml
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: allright-dev
+
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
