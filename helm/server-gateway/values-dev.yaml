@@ -1,6 +1,9 @@
 image:
   tag: "bd466ba-219"
 
+corsAllowedOrigins:
+  - "https://allright-erp.com"
+
 ingress:
   enabled: true
   className: alb
@@ -8,11 +11,15 @@ ingress:
   annotations:
     alb.ingress.kubernetes.io/scheme: internet-facing
     alb.ingress.kubernetes.io/target-type: ip
-    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80}]'
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80},{"HTTPS":443}]'
+    alb.ingress.kubernetes.io/ssl-redirect: "443"
+    alb.ingress.kubernetes.io/certificate-arn: "arn:aws:acm:ap-northeast-2:504034151385:certificate/5b017adb-1fe6-413a-aedc-9a38bd6b182f"
     alb.ingress.kubernetes.io/healthcheck-path: /actuator/health/readiness
 
   hosts:
-    - host: ""
+    - host: api.allright-erp.com
       paths:
+        - path: /api/v1
+          pathType: Prefix
         - path: /actuator/health/readiness
           pathType: Exact
