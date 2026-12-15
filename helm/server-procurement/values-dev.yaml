@@ -1,2 +1,5 @@
 image:
-  tag: "f567f38-13"
+  tag: "acff9bd-8"
+
+database:
+  url: jdbc:postgresql://allright-dev-postgres.c7sq2umcqtnh.ap-northeast-2.rds.amazonaws.com:5432/procurement_db

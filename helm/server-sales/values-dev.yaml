@@ -1,2 +1,5 @@
 image:
-  tag: "75d9a8e-7"
+  tag: "60f2a81-6"
+
+database:
+  url: jdbc:postgresql://allright-dev-postgres.c7sq2umcqtnh.ap-northeast-2.rds.amazonaws.com:5432/sales_db

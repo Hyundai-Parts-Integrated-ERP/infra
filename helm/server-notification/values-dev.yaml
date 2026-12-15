@@ -1,2 +1,5 @@
 image:
-  tag: "e518edb-10"
+  tag: "a5a6e99-9"
+
+database:
+  url: jdbc:postgresql://allright-dev-postgres.c7sq2umcqtnh.ap-northeast-2.rds.amazonaws.com:5432/notification_db

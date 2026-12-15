@@ -1,2 +1,5 @@
 image:
-  tag: "9e1c58c-11"
+  tag: "f999e06-9"
+
+database:
+  url: jdbc:postgresql://allright-dev-postgres.c7sq2umcqtnh.ap-northeast-2.rds.amazonaws.com:5432/inventory_db
