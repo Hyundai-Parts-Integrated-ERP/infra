@@ -1,2 +1,18 @@
 image:
   tag: "bd466ba-219"
+
+ingress:
+  enabled: true
+  className: alb
+
+  annotations:
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80}]'
+    alb.ingress.kubernetes.io/healthcheck-path: /actuator/health/readiness
+
+  hosts:
+    - host: ""
+      paths:
+        - path: /actuator/health/readiness
+          pathType: Exact
