@@ -6,13 +6,18 @@ ingress:
   className: alb
 
   annotations:
-    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/scheme: internal
     alb.ingress.kubernetes.io/target-type: ip
     alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80}]'
     alb.ingress.kubernetes.io/healthcheck-path: /actuator/health/readiness
+    alb.ingress.kubernetes.io/subnets: subnet-0f5a6ad93e7bb43bf,subnet-026560261bb5006cd
+    alb.ingress.kubernetes.io/security-groups: sg-00acf66118e3b1933
+    alb.ingress.kubernetes.io/manage-backend-security-group-rules: "true"
 
   hosts:
     - host: ""
       paths:
+        - path: /api/v1
+          pathType: Prefix
         - path: /actuator/health/readiness
           pathType: Exact
