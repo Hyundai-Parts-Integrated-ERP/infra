@@ -1,8 +1,11 @@
 image:
   tag: "bd466ba-219"
 
+docsPublic: true
+
 corsAllowedOrigins:
   - "https://allright-erp.com"
+
 
 ingress:
   enabled: true
@@ -30,3 +33,14 @@ ingress:
         - path: /github-webhook/
           pathType: Exact
           albAction: jenkins-webhook
+        # Swagger
+        - path: /swagger-ui.html
+          pathType: Exact
+        - path: /v3/api-docs/swagger-config
+          pathType: Exact
+        - path: /swagger-ui
+          pathType: Prefix
+        - path: /webjars/swagger-ui
+          pathType: Prefix
+        - path: /docs
+          pathType: Prefix
