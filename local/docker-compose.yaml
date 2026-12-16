@@ -96,6 +96,7 @@ services:
       DB_URL: jdbc:postgresql://postgres:5432/item_db
       DB_USERNAME: item_user
       DB_PASSWORD: ${ITEM_DB_PASSWORD}
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN}
 
   server-inventory:
     <<: *db-app
@@ -109,6 +110,7 @@ services:
       DB_USERNAME: inventory_user
       DB_PASSWORD: ${INVENTORY_DB_PASSWORD}
       ITEM_SERVICE_URL: http://server-item:8082
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN}
 
   server-procurement:
     <<: *db-app
@@ -122,6 +124,7 @@ services:
       SPRING_DATASOURCE_PASSWORD: ${PROCUREMENT_DB_PASSWORD}
       ITEM_SERVICE_URL: http://server-item:8082
       INVENTORY_SERVICE_URL: http://server-inventory:8083
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN}
 
   server-sales:
     <<: *db-app
@@ -137,6 +140,7 @@ services:
       ITEM_SERVICE_URL: http://server-item:8082
       INVENTORY_SERVICE_URL: http://server-inventory:8083
       NOTIFICATION_SERVICE_URL: http://server-notification:8086
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN}
 
   server-notification:
     <<: *db-app
