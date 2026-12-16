@@ -15,6 +15,10 @@ ingress:
     alb.ingress.kubernetes.io/ssl-redirect: "443"
     alb.ingress.kubernetes.io/certificate-arn: "arn:aws:acm:ap-northeast-2:504034151385:certificate/5b017adb-1fe6-413a-aedc-9a38bd6b182f"
     alb.ingress.kubernetes.io/healthcheck-path: /actuator/health/readiness
+    alb.ingress.kubernetes.io/actions.jenkins-webhook: >-
+      {"type":"forward","targetGroupName":"allright-jenkins-eks-tg"}
+    alb.ingress.kubernetes.io/conditions.jenkins-webhook: >-
+      [{"field":"http-request-method","httpRequestMethodConfig":{"values":["POST"]}}]
 
   hosts:
     - host: api.allright-erp.com
@@ -23,3 +27,6 @@ ingress:
           pathType: Prefix
         - path: /actuator/health/readiness
           pathType: Exact
+        - path: /github-webhook/
+          pathType: Exact
+          albAction: jenkins-webhook
