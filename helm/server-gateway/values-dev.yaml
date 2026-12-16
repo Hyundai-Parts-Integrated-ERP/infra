@@ -1,16 +1,11 @@
 image:
-  tag: "bd466ba-219"
-
+  tag: "83600ad-220"
 docsPublic: true
-
 corsAllowedOrigins:
   - "https://allright-erp.com"
-
-
 ingress:
   enabled: true
   className: alb
-
   annotations:
     alb.ingress.kubernetes.io/scheme: internet-facing
     alb.ingress.kubernetes.io/target-type: ip
@@ -22,7 +17,6 @@ ingress:
       {"type":"forward","targetGroupName":"allright-jenkins-eks-tg"}
     alb.ingress.kubernetes.io/conditions.jenkins-webhook: >-
       [{"field":"http-request-method","httpRequestMethodConfig":{"values":["POST"]}}]
-
   hosts:
     - host: api.allright-erp.com
       paths:
