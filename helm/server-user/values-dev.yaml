@@ -1,9 +1,7 @@
 image:
-  tag: "9cd3a50-18"
-
+  tag: "69d76b6-19"
 database:
   url: jdbc:postgresql://allright-dev-postgres.c7sq2umcqtnh.ap-northeast-2.rds.amazonaws.com:5432/auth_db
-
 extraEnv:
   - name: JAVA_TOOL_OPTIONS
     value: "-XX:MaxRAMPercentage=60"
