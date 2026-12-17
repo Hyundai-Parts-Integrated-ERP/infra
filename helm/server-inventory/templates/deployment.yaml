@@ -37,6 +37,10 @@ spec:
               value: {{ .Values.service.port | quote }}
             - name: ITEM_SERVICE_URL
               value: {{ .Values.itemServiceUrl | quote }}
+            - name: SALES_SERVICE_URL
+              value: {{ .Values.salesServiceUrl | quote }}
+            - name: NOTIFICATION_SERVICE_URL
+              value: {{ .Values.notificationServiceUrl | quote }}
             - name: DB_URL
               value: {{ .Values.database.url | quote }}
             - name: DB_USERNAME

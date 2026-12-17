@@ -84,7 +84,7 @@ services:
       REDIS_HOST: redis
       REDIS_PORT: "6379"
       JWT_SECRET: ${JWT_SECRET}     # 토큰 발급용 (Gateway와 같은 값)
-      INVENTORY_SERVICE_URL: http://server-item:8083
+      INVENTORY_SERVICE_URL: http://server-inventory:8083
       INTERNAL_TOKEN: ${INTERNAL_TOKEN}
 
   server-item:
@@ -111,6 +111,8 @@ services:
       DB_USERNAME: inventory_user
       DB_PASSWORD: ${INVENTORY_DB_PASSWORD}
       ITEM_SERVICE_URL: http://server-item:8082
+      SALES_SERVICE_URL: http://server-sales:8085
+      NOTIFICATION_SERVICE_URL: http://server-notification:8086
       INTERNAL_TOKEN: ${INTERNAL_TOKEN}
 
   server-procurement:
@@ -155,15 +157,6 @@ services:
       SPRING_DATASOURCE_PASSWORD: ${NOTIFICATION_DB_PASSWORD}
       INTERNAL_TOKEN: ${INTERNAL_TOKEN}
       USER_AUTH_SERVICE_URL: http://server-user:8081
-
-  # ───────────── 웹 프론트 (레포 이름 정해지면 주석 해제) ─────────────
-  # web:
-  #   <<: *app
-  #   build: ../../<프론트 레포 이름>
-  #   ports:
-  #     - "3000:80"
-  #   depends_on:
-  #     - server-gateway
 
 volumes:
   postgres-data:

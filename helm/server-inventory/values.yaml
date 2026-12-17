@@ -38,3 +38,5 @@ database:
 existingSecret: server-inventory-secrets
 
 itemServiceUrl: "http://server-item:8082"
+salesServiceUrl: "http://server-sales:8085"
+notificationServiceUrl: "http://server-notification:8086"
