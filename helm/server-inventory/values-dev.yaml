@@ -1,4 +1,4 @@
 image:
-  tag: "cacd931-12"
+  tag: "a11ae43-13"
 database:
   url: jdbc:postgresql://allright-dev-postgres.c7sq2umcqtnh.ap-northeast-2.rds.amazonaws.com:5432/inventory_db
