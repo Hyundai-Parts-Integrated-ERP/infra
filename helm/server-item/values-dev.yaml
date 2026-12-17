@@ -1,4 +1,4 @@
 image:
-  tag: "9d5e376-14"
+  tag: "2d147e6-15"
 database:
   url: jdbc:postgresql://allright-dev-postgres.c7sq2umcqtnh.ap-northeast-2.rds.amazonaws.com:5432/item_db
