@@ -1,4 +1,4 @@
 image:
-  tag: "d8b2e4c-10"
+  tag: "0fb1c48-11"
 database:
   url: jdbc:postgresql://allright-dev-postgres.c7sq2umcqtnh.ap-northeast-2.rds.amazonaws.com:5432/sales_db
