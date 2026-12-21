@@ -1,0 +1,12 @@
+services:
+  postgres:
+    ports: !override []
+  server-inventory:
+    environment:
+      SPRING_PROFILES_ACTIVE: docker,local
+  server-gateway:
+    ports: !override
+      - "127.0.0.1:18080:8080"
+    depends_on: !override
+      - server-user
+      - server-inventory
