@@ -40,3 +40,4 @@ existingSecret: server-sales-secrets
 itemServiceUrl: "http://server-item:8082"
 inventoryServiceUrl: "http://server-inventory:8083"
 notificationServiceUrl: "http://server-notification:8086"
+procurementServiceUrl: "http://server-procurement:8084"
