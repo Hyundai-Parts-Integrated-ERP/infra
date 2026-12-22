@@ -37,5 +37,6 @@ database:
 # 같은 네임스페이스의 Secret에서 DB_PASSWORD를 읽는다.
 existingSecret: server-procurement-secrets
 
-itemServiceUrl: http://server-item:8082
-inventoryServiceUrl: http://server-inventory:8083
+itemServiceUrl: "http://server-item:8082"
+inventoryServiceUrl: "http://server-inventory:8083"
+notificationServiceUrl: "http://server-notification:8086"
