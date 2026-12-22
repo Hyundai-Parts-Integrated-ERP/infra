@@ -59,6 +59,10 @@ spec:
                   key: INTERNAL_TOKEN
             - name: INVENTORY_SERVICE_URL
               value: {{ .Values.inventoryServiceUrl | quote }}
+            - name: PROCUREMENT_SERVICE_URL
+              value: {{ .Values.procurementServiceUrl | quote }}
+            - name: SALES_SERVICE_URL
+              value: {{ .Values.salesServiceUrl | quote }}
             {{- with .Values.extraEnv }}
             {{- toYaml . | nindent 12 }}
             {{- end }}

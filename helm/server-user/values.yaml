@@ -42,3 +42,5 @@ redis:
 existingSecret: server-user-secrets
 
 inventoryServiceUrl: "http://server-inventory:8083"
+procurementServiceUrl: "http://server-procurement:8084"
+salesServiceUrl: "http://server-sales:8085"
