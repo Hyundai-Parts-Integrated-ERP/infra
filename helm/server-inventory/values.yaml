@@ -30,6 +30,11 @@ image:
 service:
   port: 8083
 
+monitoring:
+  enabled: false
+  release: monitoring
+  interval: 15s
+
 database:
   url: jdbc:postgresql://postgres:5432/inventory_db
   username: inventory_user

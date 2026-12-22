@@ -1,3 +1,6 @@
+monitoring:
+  enabled: true
+
 image:
   tag: "29edf02-17"
 database:

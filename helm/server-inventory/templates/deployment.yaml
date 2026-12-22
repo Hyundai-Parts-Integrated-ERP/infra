@@ -33,6 +33,10 @@ spec:
           {{- end }}
 
           env:
+            {{- if .Values.monitoring.enabled }}
+            - name: MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE
+              value: health,prometheus
+            {{- end }}
             - name: SERVER_PORT
               value: {{ .Values.service.port | quote }}
             - name: ITEM_SERVICE_URL
