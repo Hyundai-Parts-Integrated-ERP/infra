@@ -1,4 +1,4 @@
 image:
-  tag: "f965ad1-11"
+  tag: "458a3b2-12"
 database:
   url: jdbc:postgresql://allright-dev-postgres.c7sq2umcqtnh.ap-northeast-2.rds.amazonaws.com:5432/notification_db
