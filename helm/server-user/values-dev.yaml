@@ -1,5 +1,5 @@
 image:
-  tag: "12231b8-20"
+  tag: "a3b5560-21"
 database:
   url: jdbc:postgresql://allright-dev-postgres.c7sq2umcqtnh.ap-northeast-2.rds.amazonaws.com:5432/auth_db
 extraEnv:
