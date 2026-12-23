@@ -39,7 +39,7 @@ spec:
             - name: INVENTORY_SERVICE_URL
               value: {{ .Values.inventoryServiceUrl | quote }}
             - name: NOTIFICATION_SERVICE_URL
-              value: { { .Values.notificationServiceUrl | quote } }
+              value: {{ .Values.notificationServiceUrl | quote }}
             - name: DB_URL
               value: {{ .Values.database.url | quote }}
             - name: DB_USERNAME
