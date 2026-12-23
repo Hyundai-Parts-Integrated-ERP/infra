@@ -1,4 +1,4 @@
 image:
-  tag: "1825daf-18"
+  tag: "ec70dd9-19"
 database:
   url: jdbc:postgresql://allright-dev-postgres.c7sq2umcqtnh.ap-northeast-2.rds.amazonaws.com:5432/procurement_db
